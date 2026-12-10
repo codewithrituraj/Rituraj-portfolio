@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rituraj — Personal Portfolio
+
+Personal portfolio website for **Rituraj (Ritu Raj Sanjay)**, built with Next.js (App Router), TypeScript, Tailwind CSS, and Framer Motion.
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Customization Checklist
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 1. Photo (`/public/rituraj.jpg`)
+- Your portrait is located at `public/rituraj.jpg`.
+- To replace it, drop a new image at `public/rituraj.jpg` (a portrait or transparent cut-out works best for the grayscale + violet glow + particle assembly effect).
+- If the file is missing, the hero gracefully renders a clean placeholder silhouette.
 
-## Learn More
+### 2. Resume (`/public/resume.pdf`)
+- Place your PDF resume at `public/resume.pdf`.
+- Once added, the **Resume** section will automatically show a live embedded PDF preview and enable the **Download Resume** and **Open in New Tab** buttons.
+- Until `public/resume.pdf` is present, a friendly `"Resume coming soon"` state is displayed.
 
-To learn more about Next.js, take a look at the following resources:
+### 3. Editing Content Data Files
+All main content is centralized in typed files under `data/`:
+- `data/projects.ts` — Edit or add projects (remember to add tech tags for **Keyvora** where `// TODO: add tech tags` is marked).
+- `data/skills.ts` — Edit the 6 skill marquee rows and their direction (`"left"` / `"right"`).
+- `data/journey.ts` — Edit your timeline milestones.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 4. Contact Form (Formspree)
+The contact form submits to Formspree when `NEXT_PUBLIC_FORMSPREE_ID` is configured.
+1. Create a `.env.local` file in the project root (see `.env.local.example`):
+   ```env
+   NEXT_PUBLIC_FORMSPREE_ID=your_formspree_form_id
+   ```
+2. If `NEXT_PUBLIC_FORMSPREE_ID` is not set, submitting the form automatically falls back to opening a pre-filled `mailto:riturajsanjay53@gmail.com` draft so it always works.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploying to Vercel
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push this repository to GitHub.
+2. Import the project in [Vercel](https://vercel.com/).
+3. Add `NEXT_PUBLIC_FORMSPREE_ID` under **Project Settings → Environment Variables** (optional).
+4. Click **Deploy**.
