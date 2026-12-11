@@ -45,7 +45,7 @@ export const projects: Project[] = [
     title: "Keyvora",
     category: "Personal Project",
     description:
-      "A personal software development project focused on building a practical digital solution. Explore the source code and implementation on GitHub.",
+      "A Monkeytype-inspired typing speed platform that makes practice fun. Choose timed tests from 15 seconds to 5 minutes, pick a difficulty level (Beginner, Learner or Master), or paste your own text to practice on. Track your progress with a live typing heatmap, a progress timeline, and XP, streaks and badges. Start as a guest or sign in with Google.",
     // TODO: add tech tags
     tags: [],
     githubUrl: "https://github.com/codewithrituraj/Keyvora",
