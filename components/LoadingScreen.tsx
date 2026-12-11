@@ -14,9 +14,11 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
 
   useEffect(() => {
     if (prefersReducedMotion) {
-      setProgress(100);
-      setIsExiting(true);
-      const timer = setTimeout(onComplete, 200);
+      const timer = setTimeout(() => {
+        setProgress(100);
+        setIsExiting(true);
+        setTimeout(onComplete, 150);
+      }, 50);
       return () => clearTimeout(timer);
     }
 

@@ -122,16 +122,14 @@ export function CommandPalette({
   }, [items, query]);
 
   useEffect(() => {
-    if (isOpen) {
+    if (!isOpen) return;
+    const timer = setTimeout(() => {
       setQuery("");
       setActiveIndex(0);
-      setTimeout(() => inputRef.current?.focus(), 40);
-    }
+      inputRef.current?.focus();
+    }, 10);
+    return () => clearTimeout(timer);
   }, [isOpen]);
-
-  useEffect(() => {
-    setActiveIndex(0);
-  }, [query]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -192,7 +190,10 @@ export function CommandPalette({
                 ref={inputRef}
                 type="text"
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setActiveIndex(0);
+                }}
                 placeholder="Type a command or search..."
                 className="w-full bg-transparent font-mono text-sm text-white placeholder:text-gray-500 focus:outline-none"
               />

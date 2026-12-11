@@ -47,14 +47,14 @@ export function HeroSection({ ready }: HeroSectionProps) {
   useEffect(() => {
     if (!ready || imageFailed) return;
     if (prefersReducedMotion) {
-      setParticlesDone(true);
-      return;
+      const raf = requestAnimationFrame(() => setParticlesDone(true));
+      return () => cancelAnimationFrame(raf);
     }
 
     const isMobile = window.innerWidth < 768;
     if (isMobile) {
-      setParticlesDone(true);
-      return;
+      const raf = requestAnimationFrame(() => setParticlesDone(true));
+      return () => cancelAnimationFrame(raf);
     }
 
     const canvas = canvasRef.current;

@@ -52,14 +52,10 @@ function CountUpNumber({
   active: boolean;
   reducedMotion: boolean | null;
 }) {
-  const [count, setCount] = useState(reducedMotion ? target : 0);
+  const [count, setCount] = useState(0);
 
   useEffect(() => {
-    if (!active) return;
-    if (reducedMotion) {
-      setCount(target);
-      return;
-    }
+    if (!active || reducedMotion) return;
 
     const duration = target > 100 ? 1100 : 800;
     const start = performance.now();
@@ -81,7 +77,7 @@ function CountUpNumber({
 
   return (
     <span>
-      {count}
+      {reducedMotion ? target : count}
       {suffix}
     </span>
   );

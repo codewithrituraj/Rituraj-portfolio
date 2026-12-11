@@ -71,7 +71,8 @@ export function SnakeGameModal({ isOpen, onClose }: SnakeGameModalProps) {
 
   useEffect(() => {
     if (!isOpen) return;
-    resetGame();
+    const raf = requestAnimationFrame(() => resetGame());
+    return () => cancelAnimationFrame(raf);
   }, [isOpen, resetGame]);
 
   useEffect(() => {

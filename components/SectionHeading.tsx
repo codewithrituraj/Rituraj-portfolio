@@ -22,10 +22,7 @@ export function SectionHeading({
   const [displayTitle, setDisplayTitle] = useState(title);
 
   useEffect(() => {
-    if (!isInView || prefersReducedMotion) {
-      setDisplayTitle(title);
-      return;
-    }
+    if (!isInView || prefersReducedMotion) return;
 
     let frame = 0;
     const totalFrames = Math.max(16, title.length * 3);
@@ -86,7 +83,7 @@ export function SectionHeading({
 
         <div>
           <h2 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-white uppercase sm:text-4xl md:text-5xl">
-            {displayTitle}
+            {!isInView || prefersReducedMotion ? title : displayTitle}
           </h2>
           <p className="mt-1.5 font-mono text-xs tracking-[0.22em] text-gray-400 uppercase sm:text-sm">
             {subtitle}
